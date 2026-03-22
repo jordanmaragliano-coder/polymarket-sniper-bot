@@ -57,7 +57,8 @@ pip install -r requirements.txt
 ### 3. Configure credentials
 ```bash
 cp .env.example .env
-# Edit .env with your wallet credentials
+# Edit .env with your wallet credentials and Builder API keys
+# Get Builder API keys from: Polymarket → Settings → API Keys → Create
 ```
 
 ### 4. Edit configuration
