@@ -1,0 +1,56 @@
+# Polymarket Sniper Bot Configuration
+# Copy this file and adjust values for your setup
+
+api:
+  binance_rest_url: https://api.binance.com
+  binance_ws_url: wss://stream.binance.com:9443/stream
+  clob_url: https://clob.polymarket.com
+  clob_rate_limit: 5
+  clob_burst: 10
+  gamma_url: https://gamma-api.polymarket.com
+  gamma_rate_limit: 10
+  gamma_burst: 20
+  max_retries: 5
+  retry_base_delay: 1.0
+  retry_max_delay: 60.0
+
+sniper:
+  enabled: true
+  assets:
+    - BTC
+  timeframe: 5m
+  entry_window: 10          # seconds before window close to enter
+  order_size: 5.0           # USDC per trade
+  max_buy_price: 0.95       # max price to pay for a contract
+  min_buy_price: 0.85       # min price (skip if too cheap — likely uncertain)
+  max_exposure: 20.0        # max total exposure across positions
+  max_open_positions: 3
+  min_confidence: 0.0       # minimum directional confidence (0.0 = disabled)
+  post_resolution_wait: 90  # seconds to wait after resolution before redeeming
+  dry_run: true             # set to false for live trading
+
+kill_switch:
+  max_drawdown: -20.0
+  max_consecutive_losses: 10
+
+logging:
+  level: INFO
+  file_level: DEBUG
+  log_file: data/logs/bot.log
+  max_bytes: 10485760
+  backup_count: 5
+
+timing:
+  health_write_interval: 30
+  stale_feed_timeout: 30
+  shutdown_timeout: 10
+
+trading:
+  allowed_assets:
+    - BTC
+    - ETH
+    - SOL
+  allowed_timeframes:
+    - 5m
+  max_orders_per_window: 1
+  cancel_time_remaining: 15
